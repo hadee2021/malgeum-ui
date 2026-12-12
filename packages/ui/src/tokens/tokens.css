@@ -1,0 +1,82 @@
+/*
+ * malgeum-ui 디자인 토큰
+ *
+ * 토큰 값은 이 파일 한 곳에만 쓴다. (styles.css, theme.css는 여기를 var()로 참조한다)
+ * 기준: malgeum-ui 토큰·부품 명세 1~4장. 크기는 rem(1rem = 16px).
+ * cascade layer `theme` 안에 두어 쓰는 쪽의 일반 CSS가 항상 덮어쓸 수 있다.
+ */
+@layer theme {
+  :root,
+  :host {
+    /* 1. 색 */
+    --mg-color-bg: #ffffff;
+    --mg-color-ink: #1f2328;
+    --mg-color-text: #2d333a;
+    --mg-color-sub: #5b6470;
+    --mg-color-line: #e5e7eb;
+    --mg-color-line-strong: #c9ced6;
+    --mg-color-line-field: #838fa1;
+    --mg-color-surface: #f6f8fa;
+    --mg-color-neutral-weak: #f1f3f5;
+    --mg-color-primary: #2b5fa8;
+    --mg-color-primary-hover: #244f8c;
+    --mg-color-primary-weak: #eaf1fb;
+    --mg-color-positive: #2e794d;
+    --mg-color-positive-weak: #e8f4ec;
+    --mg-color-danger: #bb4129;
+    --mg-color-danger-weak: #fbece8;
+
+    /* 2. 글자 */
+    --mg-font-sans:
+      'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
+      sans-serif;
+
+    --mg-font-weight-regular: 400;
+    --mg-font-weight-semibold: 600;
+    --mg-font-weight-bold: 700;
+
+    --mg-text-display: 2.125rem; /* 34px */
+    --mg-text-display--line-height: 1.3;
+    --mg-text-display--font-weight: 700;
+
+    --mg-text-title: 1.375rem; /* 22px */
+    --mg-text-title--line-height: 1.4;
+    --mg-text-title--font-weight: 700;
+
+    --mg-text-emphasis: 1.0625rem; /* 17px */
+    --mg-text-emphasis--line-height: 1.5;
+    --mg-text-emphasis--font-weight: 600;
+
+    --mg-text-body: 0.9375rem; /* 15px */
+    --mg-text-body--line-height: 1.65;
+    --mg-text-body--font-weight: 400;
+
+    --mg-text-small: 0.875rem; /* 14px */
+    --mg-text-small--line-height: 1.6;
+    --mg-text-small--font-weight: 400;
+
+    --mg-text-caption: 0.8125rem; /* 13px */
+    --mg-text-caption--line-height: 1.5;
+    --mg-text-caption--font-weight: 400;
+
+    --mg-text-eyebrow: 0.75rem; /* 12px */
+    --mg-text-eyebrow--line-height: 1.5;
+    --mg-text-eyebrow--font-weight: 700;
+    --mg-text-eyebrow--letter-spacing: 0.12em;
+
+    /* 3. 간격: 기본 단위 4px, 단계 1·2·3·4·6·8·12 */
+    --mg-spacing: 0.25rem; /* 4px */
+    --mg-spacing-1: 0.25rem; /* 4px */
+    --mg-spacing-2: 0.5rem; /* 8px */
+    --mg-spacing-3: 0.75rem; /* 12px */
+    --mg-spacing-4: 1rem; /* 16px */
+    --mg-spacing-6: 1.5rem; /* 24px */
+    --mg-spacing-8: 2rem; /* 32px */
+    --mg-spacing-12: 3rem; /* 48px */
+
+    /* 4. 모서리 */
+    --mg-radius-sm: 0.375rem; /* 6px, 칩 */
+    --mg-radius-md: 0.625rem; /* 10px, 버튼·입력창·알림 상자 */
+    --mg-radius-lg: 0.875rem; /* 14px, 카드 */
+  }
+}
