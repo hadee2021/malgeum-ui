@@ -2,6 +2,9 @@ packages:
   - packages/*
   - apps/*
 
-# 설치 스크립트 허용 목록. @parcel/watcher는 미리 빌드된 바이너리를 쓰므로 스크립트가 필요 없다.
+# 설치 스크립트 허용 목록 (pnpm은 기본적으로 막는다)
+# - esbuild: Storybook이 씀. 플랫폼별 바이너리 확인 스크립트라 허용
+# - @parcel/watcher: Tailwind CLI watch 모드용. 미리 빌드된 바이너리를 쓰므로 스크립트 불필요
 allowBuilds:
+  esbuild: true
   '@parcel/watcher': false
