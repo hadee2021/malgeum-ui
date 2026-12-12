@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+storybook-static/
+*.tgz
+
+# Next 확인용 임시 폴더
+.next-check/
+next-check/
+
+# test / tooling
+coverage/
+*.log
+.eslintcache
+*.tsbuildinfo
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# env
+.env
+.env.*
