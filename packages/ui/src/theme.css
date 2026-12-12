@@ -1,0 +1,61 @@
+/*
+ * malgeum-ui Tailwind 테마 → dist/theme.css
+ *
+ * Tailwind CSS v4를 쓰는 프로젝트에서 malgeum-ui 토큰을 Tailwind 클래스로 쓰기 위한 파일.
+ * 값은 복사하지 않고 tokens.css의 var(--mg-…)만 참조한다. 그래서 styles.css(또는 tokens.css)도 함께 불러와야 한다.
+ *
+ *   @import 'tailwindcss';
+ *   @import 'malgeum-ui/styles.css';
+ *   @import 'malgeum-ui/theme.css';
+ *
+ * 클래스 이름은 Tailwind 이름표 안에 mg- 를 넣는다. 쓰는 쪽의 색 이름(primary 등)과 겹치지 않게.
+ *   bg-mg-primary  text-mg-ink  border-mg-line-field  text-mg-body  rounded-mg-md  font-mg-sans
+ * 간격(4px 단위)과 굵기(400·600·700)는 Tailwind 기본값과 같아서 따로 넣지 않는다 (p-4 = 16px, font-semibold = 600).
+ */
+@theme inline reference {
+  --color-mg-bg: var(--mg-color-bg);
+  --color-mg-ink: var(--mg-color-ink);
+  --color-mg-text: var(--mg-color-text);
+  --color-mg-sub: var(--mg-color-sub);
+  --color-mg-line: var(--mg-color-line);
+  --color-mg-line-strong: var(--mg-color-line-strong);
+  --color-mg-line-field: var(--mg-color-line-field);
+  --color-mg-surface: var(--mg-color-surface);
+  --color-mg-neutral-weak: var(--mg-color-neutral-weak);
+  --color-mg-primary: var(--mg-color-primary);
+  --color-mg-primary-hover: var(--mg-color-primary-hover);
+  --color-mg-primary-weak: var(--mg-color-primary-weak);
+  --color-mg-positive: var(--mg-color-positive);
+  --color-mg-positive-weak: var(--mg-color-positive-weak);
+  --color-mg-danger: var(--mg-color-danger);
+  --color-mg-danger-weak: var(--mg-color-danger-weak);
+
+  --font-mg-sans: var(--mg-font-sans);
+
+  --text-mg-display: var(--mg-text-display);
+  --text-mg-display--line-height: var(--mg-text-display--line-height);
+  --text-mg-display--font-weight: var(--mg-text-display--font-weight);
+  --text-mg-title: var(--mg-text-title);
+  --text-mg-title--line-height: var(--mg-text-title--line-height);
+  --text-mg-title--font-weight: var(--mg-text-title--font-weight);
+  --text-mg-emphasis: var(--mg-text-emphasis);
+  --text-mg-emphasis--line-height: var(--mg-text-emphasis--line-height);
+  --text-mg-emphasis--font-weight: var(--mg-text-emphasis--font-weight);
+  --text-mg-body: var(--mg-text-body);
+  --text-mg-body--line-height: var(--mg-text-body--line-height);
+  --text-mg-body--font-weight: var(--mg-text-body--font-weight);
+  --text-mg-small: var(--mg-text-small);
+  --text-mg-small--line-height: var(--mg-text-small--line-height);
+  --text-mg-small--font-weight: var(--mg-text-small--font-weight);
+  --text-mg-caption: var(--mg-text-caption);
+  --text-mg-caption--line-height: var(--mg-text-caption--line-height);
+  --text-mg-caption--font-weight: var(--mg-text-caption--font-weight);
+  --text-mg-eyebrow: var(--mg-text-eyebrow);
+  --text-mg-eyebrow--line-height: var(--mg-text-eyebrow--line-height);
+  --text-mg-eyebrow--font-weight: var(--mg-text-eyebrow--font-weight);
+  --text-mg-eyebrow--letter-spacing: var(--mg-text-eyebrow--letter-spacing);
+
+  --radius-mg-sm: var(--mg-radius-sm);
+  --radius-mg-md: var(--mg-radius-md);
+  --radius-mg-lg: var(--mg-radius-lg);
+}

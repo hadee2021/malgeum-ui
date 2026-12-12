@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { contrastRatio } from './contrast';
+import { contrastRatio } from './contrast.js';
 
 /** tokens.css에서 `--mg-이름: 값;`을 모두 읽는다. */
 function readTokens(): Record<string, string> {

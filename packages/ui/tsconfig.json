@@ -1,6 +1,9 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    // 배포 .d.ts가 node16/nodenext 쓰는 쪽에서도 풀리도록 상대 경로 import에 .js 확장자를 강제한다.
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "types": ["node"]
   },
   "include": ["src", "scripts", "*.config.ts"]
