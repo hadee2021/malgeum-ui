@@ -11,3 +11,10 @@
 - Tailwind CSS v4 프로젝트용 테마 `theme.css` (`bg-mg-primary`, `text-mg-body`, `rounded-mg-md` 등)
 - ESM 빌드(파일 단위 출력)와 타입 선언. `"use client"` 지시문 보존을 빌드 때 검사
 - Storybook 토큰 페이지 (색 대비 수치 포함)
+- 부품 6개 (모두 키보드 테스트·axe 검사, Storybook에 모든 상태)
+  - `Button`: `<button type="button">` / `href`가 있으면 `<a>`. `primary`·`secondary`, 비활성(링크는 `aria-disabled`)
+  - `Input`: 라벨 필수(`hideLabel`), 도움말·오류를 `aria-describedby`로 연결, 오류면 `aria-invalid`
+  - `Tabs` (`Tabs`·`TabList`·`Tab`·`TabPanel`): WAI-ARIA 탭 패턴, ←/→·Home/End, 자동 활성화, 로빙 tabindex, `"use client"`
+  - `Chip`: 누를 수 없는 이름표, 4종
+  - `Table`: 캡션(숨김 가능), `th scope`, 행 머리, 숫자 열, 키보드로 스크롤되는 가로 스크롤 상자
+  - `Callout`: 4종, 제목, `live` → `role="status"`
