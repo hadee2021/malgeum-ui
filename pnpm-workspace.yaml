@@ -5,6 +5,8 @@ packages:
 # 설치 스크립트 허용 목록 (pnpm은 기본적으로 막는다)
 # - esbuild: Storybook이 씀. 플랫폼별 바이너리 확인 스크립트라 허용
 # - @parcel/watcher: Tailwind CLI watch 모드용. 미리 빌드된 바이너리를 쓰므로 스크립트 불필요
+# - workerd: wrangler의 로컬 실행기. 정적 파일만 올리는 `wrangler pages deploy`에는 필요 없음
 allowBuilds:
   esbuild: true
   '@parcel/watcher': false
+  workerd: false

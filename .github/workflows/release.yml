@@ -2,7 +2,7 @@ name: Release
 
 # Changesets 흐름 (https://changesets.dev/guide/automating, 신뢰 배포 예시를 pnpm에 맞춤)
 # - main에 changeset이 있으면: 버전·CHANGELOG를 올린 "Version Packages" PR을 연다.
-# - 그 PR이 합쳐져 npm에 아직 없는 버전이 생기면: 빌드 → 포장 → npm 배포(OIDC).
+# - 그 PR이 합쳐져 npm에 아직 없는 버전이 생기면: 빌드 → 포장 → npm 배포(OIDC) → 문서 사이트 배포.
 # npm 토큰은 쓰지 않는다. npm 패키지 설정의 Trusted Publisher(이 파일 이름 + 환경 npm)로 인증한다.
 
 on:
@@ -115,3 +115,12 @@ jobs:
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
           create-github-releases: true
+
+  docs:
+    name: 문서 사이트
+    needs: publish
+    if: needs.publish.outputs.published == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/docs.yml
+    secrets: inherit
