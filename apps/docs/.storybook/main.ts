@@ -12,7 +12,7 @@ export default defineMain({
     '../src/**/*.mdx',
     '../src/**/*.stories.@(ts|tsx)',
   ],
-  addons: ['@storybook/addon-docs', '@storybook/addon-a11y'],
+  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', 'storybook-addon-pseudo-states'],
   async viteFinal(config) {
     const { mergeConfig } = await import('vite');
     return mergeConfig(config, {

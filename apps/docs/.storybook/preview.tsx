@@ -1,12 +1,14 @@
 import { definePreview } from '@storybook/react-vite';
 import addonDocs from '@storybook/addon-docs';
 import addonA11y from '@storybook/addon-a11y';
+// "상태 모음" 스토리에서 hover·focus를 고정해 보여 준다(parameters.pseudo)
+import addonPseudo from 'storybook-addon-pseudo-states';
 
 // 배포 CSS와 같은 원본. 토큰(tokens.css)도 여기에 포함된다.
 import '@ui-src/styles.css';
 
 export default definePreview({
-  addons: [addonDocs(), addonA11y()],
+  addons: [addonDocs(), addonA11y(), addonPseudo()],
   parameters: {
     layout: 'padded',
     controls: { expanded: true },
