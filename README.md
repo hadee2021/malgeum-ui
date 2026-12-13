@@ -221,7 +221,9 @@ import { Button, Callout, Chip, Input, Tab, TabList, TabPanel, Table, Tabs } fro
 
 ## 기여 방법
 
-이슈와 PR을 환영합니다. 큰 변경(부품 추가, API 변경)은 먼저 이슈로 이야기해 주세요.
+**버그 제보와 제안은 [Issues](https://github.com/hadee2021/malgeum-ui/issues)로 받고, 외부 PR은 받지 않습니다.** 재현 방법(코드나 화면), 브라우저와 React 버전을 적어 주시면 빨리 볼 수 있습니다. 접근성 문제도 버그로 다룹니다.
+
+아래는 저장소 안에서 작업할 때의 안내입니다.
 
 ### 개발 환경
 
@@ -250,13 +252,13 @@ pnpm typecheck
 pnpm format       # Prettier
 ```
 
-### PR 보내기
+### 변경할 때
 
 1. 부품을 바꾸면 스토리(모든 상태)와 테스트(키보드 + axe)도 함께 바꿉니다.
-2. 사용하는 쪽에 영향이 있는 변경이면 `pnpm changeset`으로 변경 기록을 남깁니다(고친 것은 patch, 추가는 minor). 문서·테스트만 바꾼 PR은 필요 없습니다.
+2. 사용하는 쪽에 영향이 있는 변경이면 `pnpm changeset`으로 변경 기록을 남깁니다(고친 것은 patch, 추가는 minor).
 3. `pnpm typecheck && pnpm lint && pnpm test && pnpm build`가 통과해야 합니다(CI가 같은 검사를 합니다).
 
-### 배포 흐름 (관리자)
+### 배포 흐름
 
 changeset이 담긴 PR이 `main`에 합쳐지면 GitHub Actions가 "Version Packages" PR을 엽니다(버전과 CHANGELOG 갱신). 그 PR을 합치면 Actions가 테스트·빌드한 뒤 npm에 배포(토큰 없이 OIDC, 출처 증명 포함)하고, GitHub Release를 만들고, 문서 사이트를 다시 올립니다.
 
