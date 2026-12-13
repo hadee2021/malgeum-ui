@@ -3,6 +3,9 @@ node_modules/
 
 # build output
 dist/
+# 루트 README·LICENSE의 복사본 (packages/ui/scripts/copy-meta.ts가 빌드 때 만든다)
+packages/ui/README.md
+packages/ui/LICENSE
 storybook-static/
 *.tgz
 

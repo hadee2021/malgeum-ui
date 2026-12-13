@@ -4,7 +4,9 @@
     "noEmit": false,
     "declaration": true,
     "emitDeclarationOnly": true,
-    "declarationMap": true,
+    // .d.ts.map은 만들지 않는다: src를 배포하지 않으므로 "정의로 이동"이 없는 파일을 가리키게 된다.
+    // 원본 코드는 .js.map의 sourcesContent로 전달한다(명세 6-1).
+    "declarationMap": false,
     "rootDir": "src",
     "outDir": "dist",
     "types": []
