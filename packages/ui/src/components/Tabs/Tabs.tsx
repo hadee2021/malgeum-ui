@@ -3,11 +3,13 @@
 import {
   createContext,
   forwardRef,
+  isValidElement,
   useContext,
   useId,
   useState,
   type ComponentPropsWithoutRef,
   type KeyboardEvent,
+  type ReactNode,
 } from 'react';
 import { cx, focusRing } from '../../utils/cx.js';
 
@@ -158,9 +160,31 @@ const tabStyle = cx(
 const selectedStyle = 'mg:text-ink mg:font-bold mg:border-primary';
 const unselectedStyle = 'mg:text-sub mg:font-regular mg:border-transparent mg:hover:text-ink';
 
+/*
+ * 굵은 글자 폭 미리 확보 (명세 6-2): 선택되면 글자가 굵어져 폭이 늘고 옆 탭이 밀린다.
+ * 그래서 글자를 감싼 span의 ::after에 같은 글자를 굵게, 높이 0·보이지 않게 넣어
+ * 탭 폭을 처음부터 굵은 글자 폭으로 잡는다.
+ * 스크린 리더가 두 번 읽지 않도록: visibility:hidden(접근성 트리에서 빠짐) +
+ * 생성 내용의 대체 텍스트를 빈 문자열로("/ ''"). DOM 글자는 한 번만 있다.
+ */
+const labelStyle = cx(
+  'mg:inline-flex mg:flex-col mg:items-center',
+  "mg:after:content-[attr(data-text)_/_'']",
+  'mg:after:h-0 mg:after:overflow-hidden mg:after:invisible mg:after:select-none',
+  'mg:after:pointer-events-none mg:after:font-bold',
+);
+
+/** 탭 글자를 문자열로 모은다(굵은 폭 확보용). 요소 안의 글자도 따라 들어간다. */
+function textOf(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join('');
+  if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
+  return '';
+}
+
 /** 탭 하나(`<button role="tab">`). 선택된 탭만 Tab 키로 들어올 수 있다(로빙 tabindex). */
 export const Tab = forwardRef<HTMLButtonElement, TabProps>(function Tab(
-  { value, className, onClick, ...rest },
+  { value, className, onClick, children, ...rest },
   ref,
 ) {
   const { baseId, value: selectedValue, select } = useTabsContext('Tab');
@@ -182,7 +206,11 @@ export const Tab = forwardRef<HTMLButtonElement, TabProps>(function Tab(
         onClick?.(event);
         if (!event.defaultPrevented) select(value);
       }}
-    />
+    >
+      <span className={labelStyle} data-text={textOf(children)}>
+        {children}
+      </span>
+    </button>
   );
 });
 

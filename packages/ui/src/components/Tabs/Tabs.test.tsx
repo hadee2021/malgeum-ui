@@ -225,6 +225,34 @@ describe('Tabs', () => {
       expect(tab('위험')).toHaveClass('mg:min-h-11', 'mg:min-w-11', 'mg:border-b-3');
       expect(screen.getByRole('tablist')).toHaveClass('mg:gap-6', 'mg:border-b', 'mg:border-line');
     });
+
+    it('굵은 글자 폭 확보: 글자 span의 data-text가 탭 글자와 같고, 글자는 DOM에 한 번만 있다', () => {
+      render(
+        <Tabs defaultValue="a">
+          <TabList aria-label="목록">
+            <Tab value="a">요약</Tab>
+            <Tab value="b">
+              위험 <strong>3</strong>건
+            </Tab>
+          </TabList>
+          <TabPanel value="a">가</TabPanel>
+          <TabPanel value="b">나</TabPanel>
+        </Tabs>,
+      );
+      const label = (name: string) => tab(name).querySelector('[data-text]')!;
+      expect(label('요약')).toHaveAttribute('data-text', '요약');
+      expect(label('위험 3건')).toHaveAttribute('data-text', '위험 3건');
+      // 가상 요소 설정: 내용은 data-text, 대체 텍스트는 빈 문자열, 보이지 않고 높이 0, 굵게
+      expect(label('요약')).toHaveClass(
+        "mg:after:content-[attr(data-text)_/_'']",
+        'mg:after:invisible',
+        'mg:after:h-0',
+        'mg:after:font-bold',
+      );
+      // 접근 가능한 이름과 글자가 두 번 들어가지 않는다 (실제 브라우저 확인은 별도)
+      expect(tab('요약').textContent).toBe('요약');
+      expect(screen.getAllByText('요약')).toHaveLength(1);
+    });
   });
 
   it('<Tabs> 밖에서 쓰면 알기 쉬운 오류를 낸다', () => {
