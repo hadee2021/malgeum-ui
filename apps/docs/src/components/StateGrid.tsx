@@ -1,12 +1,21 @@
 import type { ReactNode } from 'react';
 
 /** "상태 모음" 스토리에서 각 상태에 이름표를 붙여 나란히 보여 준다. (문서 화면 전용) */
-export function StateGrid({ columns = 4, children }: { columns?: number; children: ReactNode }) {
+export function StateGrid({
+  columns = 4,
+  cellMax = 'max-content',
+  children,
+}: {
+  columns?: number;
+  /** 칸 최대 폭. 폭 100%인 부품(입력창 등)은 '18rem'처럼 정한다. */
+  cellMax?: string;
+  children: ReactNode;
+}) {
   return (
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: `repeat(${columns}, minmax(10rem, max-content))`,
+        gridTemplateColumns: `repeat(${columns}, minmax(10rem, ${cellMax}))`,
         gap: 'var(--mg-spacing-6)',
         alignItems: 'start',
       }}
