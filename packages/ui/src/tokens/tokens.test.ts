@@ -1,3 +1,5 @@
+// @vitest-environment node
+// (파일을 읽는 테스트라 DOM이 필요 없다. jsdom의 URL은 node:fs가 받지 않는다)
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { contrastRatio } from './contrast.js';
