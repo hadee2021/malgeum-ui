@@ -1,6 +1,6 @@
 {
   "name": "malgeum-ui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "흰 바탕과 차분한 파랑의 범용 React 디자인 시스템 (Tailwind CSS v4, 접근성 우선)",
   "keywords": [
     "react",
