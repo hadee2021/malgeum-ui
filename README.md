@@ -289,7 +289,7 @@ pnpm format       # Prettier
 
 ### 변경할 때
 
-1. 부품을 바꾸면 스토리(모든 상태)와 테스트(키보드 + axe)도 함께 바꿉니다.
+1. 부품을 바꾸면 스토리(모든 상태)와 테스트(키보드 + axe)도 함께 바꿉니다. Slider의 키 입력(방향키·PageUp/PageDown·Home/End)은 브라우저 기본 동작이라 jsdom 테스트로는 볼 수 없으므로, 배포 전에 실제 브라우저에서 수동으로 확인합니다.
 2. 사용하는 쪽에 영향이 있는 변경이면 `pnpm changeset`으로 변경 기록을 남깁니다(고친 것은 patch, 추가는 minor).
 3. `pnpm typecheck && pnpm lint && pnpm test && pnpm build`가 통과해야 합니다(CI가 같은 검사를 합니다).
 
