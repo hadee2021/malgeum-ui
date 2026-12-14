@@ -9,7 +9,7 @@ import { Slider } from './Slider.js';
  * 방향키·Home·End로 값이 바뀌는 것은 <input type="range">의 브라우저 기본 동작이다(명세 5-2).
  * jsdom은 이 기본 동작을 구현하지 않으므로, 여기서는 브라우저가 키를 처리한 뒤 내는
  * 것과 같은 변경 이벤트로 "값이 바뀌면 부품이 어떻게 반응하는지"를 확인한다.
- * 실제 키 입력은 실제 브라우저(Chromium·Firefox·WebKit)에서 스토리로 확인한다.
+ * 키 입력은 브라우저 기본 동작이며, 배포 전에 실제 브라우저(Chromium·Firefox·WebKit)에서 스토리로 수동 확인한다.
  */
 const slider = (name: string) => screen.getByRole('slider', { name });
 const setValue = (el: HTMLElement, value: number) =>
