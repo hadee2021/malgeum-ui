@@ -180,7 +180,7 @@ import {
   value={level}
   onChange={setLevel} // 숫자를 받음
   formatValue={(v) => `${v}%`}
-  help="30%에서 130%까지 고를 수 있어요."
+  description="30%에서 130%까지 고를 수 있어요."
 />
 
 <SegmentedControl

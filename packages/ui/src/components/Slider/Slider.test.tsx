@@ -56,12 +56,12 @@ describe('Slider', () => {
         <>
           <Slider label="가" />
           <Slider label="나" />
-          <Slider label="다" id="level" help="도움말" />
+          <Slider label="다" id="level" description="도움말" />
         </>,
       );
       expect(slider('가').id).not.toBe(slider('나').id);
       expect(slider('다').id).toBe('level');
-      expect(slider('다')).toHaveAttribute('aria-describedby', 'level-help');
+      expect(slider('다')).toHaveAttribute('aria-describedby', 'level-description');
     });
   });
 
@@ -163,7 +163,7 @@ describe('Slider', () => {
 
   describe('도움말과 비활성', () => {
     it('도움말이 aria-describedby로 연결된다', () => {
-      render(<Slider label="수준" help="30%에서 130%까지 고를 수 있어요." />);
+      render(<Slider label="수준" description="30%에서 130%까지 고를 수 있어요." />);
       expect(slider('수준')).toHaveAccessibleDescription('30%에서 130%까지 고를 수 있어요.');
       expect(screen.getByText('30%에서 130%까지 고를 수 있어요.')).toHaveClass(
         'mg:text-caption',
@@ -175,7 +175,7 @@ describe('Slider', () => {
       render(
         <>
           <p id="extra">추가 설명</p>
-          <Slider label="가" aria-describedby="extra" help="도움말" />
+          <Slider label="가" aria-describedby="extra" description="도움말" />
           <Slider label="나" />
         </>,
       );
@@ -244,7 +244,7 @@ describe('Slider', () => {
         <Slider label="기본" defaultValue={50} />
         <Slider label="값 표시" defaultValue={89} formatValue={(v) => `${v}%`} />
         <Slider label="값 숨김" defaultValue={89} formatValue={(v) => `${v}%`} showValue={false} />
-        <Slider label="도움말" help="도움말 문구" />
+        <Slider label="도움말" description="도움말 문구" />
         <Slider label="비활성" defaultValue={40} disabled />
         <Slider label="숨긴 라벨" hideLabel />
       </div>,

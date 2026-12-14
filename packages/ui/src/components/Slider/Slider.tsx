@@ -36,7 +36,7 @@ export interface SliderProps extends Omit<
   /** 현재 값을 라벨 오른쪽에 보여 준다. 기본 `true`. 숨겨도 `aria-valuetext`는 남는다. */
   showValue?: boolean;
   /** 도움말. 슬라이더 아래에 보이고 `aria-describedby`로 연결된다. */
-  help?: ReactNode;
+  description?: ReactNode;
   /** 바깥 상자(라벨·슬라이더·도움말을 감싼 div)의 클래스 */
   className?: string;
   /** 슬라이더(`<input type="range">`)의 클래스 */
@@ -100,7 +100,7 @@ const thumbFocusStyle = cx(
   'mg:[&:focus-visible::-moz-range-thumb]:[outline-offset:2px]',
 );
 
-const helpStyle = 'mg:m-0 mg:text-caption mg:text-sub';
+const descriptionStyle = 'mg:m-0 mg:text-caption mg:text-sub';
 
 /**
  * 범위에서 값 하나를 고르는 슬라이더. 실제 `<input type="range">`라서
@@ -121,7 +121,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
     disabled = false,
     formatValue,
     showValue = true,
-    help,
+    description,
     id,
     className,
     inputClassName,
@@ -133,8 +133,8 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
 ) {
   const autoId = useId();
   const inputId = id ?? `mg-slider-${autoId}`;
-  const helpId = `${inputId}-help`;
-  const hasHelp = help != null && help !== false;
+  const descriptionId = `${inputId}-description`;
+  const hasDescription = description != null && description !== false;
 
   const [inner, setInner] = useState(defaultValue ?? min);
   const controlled = valueProp !== undefined;
@@ -150,7 +150,8 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   // 채움 비율(0~1). 범위를 벗어난 값은 브라우저처럼 끝에 붙인다.
   const ratio = max > min ? Math.min(1, Math.max(0, (value - min) / (max - min))) : 0;
   const valueText = formatValue ? formatValue(value) : String(value);
-  const describedBy = [describedByProp, hasHelp && helpId].filter(Boolean).join(' ') || undefined;
+  const describedBy =
+    [describedByProp, hasDescription && descriptionId].filter(Boolean).join(' ') || undefined;
   const tone = disabled ? 'mg:text-sub' : 'mg:text-ink';
 
   return (
@@ -192,9 +193,9 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
         style={{ ...style, '--mg-slider-ratio': ratio } as CSSProperties}
         className={cx(inputStyle, trackStyle, thumbStyle, thumbFocusStyle, inputClassName)}
       />
-      {hasHelp && (
-        <p id={helpId} className={helpStyle}>
-          {help}
+      {hasDescription && (
+        <p id={descriptionId} className={descriptionStyle}>
+          {description}
         </p>
       )}
     </div>

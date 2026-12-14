@@ -11,7 +11,7 @@ const meta = preview.meta({
   args: { label: '밝기', defaultValue: 40 },
   argTypes: {
     label: { control: 'text' },
-    help: { control: 'text' },
+    description: { control: 'text' },
     value: { control: false },
     formatValue: { control: false },
   },
@@ -73,7 +73,7 @@ export const HiddenValue = meta.story({
   },
 });
 
-export const WithHelp = meta.story({
+export const WithDescription = meta.story({
   name: '도움말',
   args: {
     label: '1차 평가일 수준',
@@ -81,7 +81,7 @@ export const WithHelp = meta.story({
     max: 130,
     defaultValue: 89,
     formatValue: percent,
-    help: '30%에서 130%까지 1% 단위로 고를 수 있어요.',
+    description: '30%에서 130%까지 1% 단위로 고를 수 있어요.',
   },
 });
 
@@ -172,7 +172,7 @@ export const AllStates = meta.story({
         <Slider label="수준" defaultValue={40} formatValue={percent} disabled />
       </StateCell>
       <StateCell label="도움말">
-        <Slider label="수준" defaultValue={40} formatValue={percent} help="도움말 문구" />
+        <Slider label="수준" defaultValue={40} formatValue={percent} description="도움말 문구" />
       </StateCell>
       <StateCell label="값 숨김">
         <Slider label="수준" defaultValue={40} formatValue={percent} showValue={false} />
