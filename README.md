@@ -8,7 +8,7 @@
 
 **문서 사이트(Storybook): https://malgeum-ui.pages.dev** — 토큰 값과 색 대비, 부품의 모든 상태를 볼 수 있습니다.
 
-> `0.x` 버전입니다. 부품 6개(Button, Input, Tabs, Chip, Table, Callout)가 있고, `1.0` 전까지는 API가 바뀔 수 있습니다. 바뀐 점은 [CHANGELOG](https://github.com/hadee2021/malgeum-ui/blob/main/packages/ui/CHANGELOG.md)에 적습니다.
+> `0.x` 버전입니다. 부품 8개(Button, Input, Slider, SegmentedControl, Tabs, Chip, Table, Callout)가 있고, `1.0` 전까지는 API가 바뀔 수 있습니다. 바뀐 점은 [CHANGELOG](https://github.com/hadee2021/malgeum-ui/blob/main/packages/ui/CHANGELOG.md)에 적습니다.
 
 ## 특징
 
@@ -17,7 +17,7 @@
 - **덮어쓰기 쉬움.** 모든 규칙이 CSS cascade layer(`theme`, `utilities`) 안에 있어서, 쓰는 쪽의 일반 CSS가 항상 이깁니다.
 - **토큰은 CSS 변수 한 파일.** 값은 `tokens.css` 한 곳에만 있고, 나머지는 `var(--mg-…)`로 참조합니다.
 - **rem 단위.** 사용자가 브라우저 글자 크기를 키우면 함께 커집니다.
-- **Next App Router 대응.** 상태가 있는 부품(Tabs)에는 빌드 후에도 `"use client"`가 남아 있어 서버 컴포넌트에서 바로 쓸 수 있습니다.
+- **Next App Router 대응.** 상태가 있는 부품(Tabs, Slider, SegmentedControl)에는 빌드 후에도 `"use client"`가 남아 있어 서버 컴포넌트에서 바로 쓸 수 있습니다.
 - **ESM + 타입 선언.** 소스맵에 원본 코드가 들어 있어 디버거에서 부품 코드를 그대로 볼 수 있습니다.
 
 ## 설치
@@ -154,12 +154,45 @@ export default function Page() {
 ## 부품
 
 ```tsx
-import { Button, Callout, Chip, Input, Tab, TabList, TabPanel, Table, Tabs } from 'malgeum-ui';
+import {
+  Button,
+  Callout,
+  Chip,
+  Input,
+  SegmentedControl,
+  Slider,
+  Tab,
+  TabList,
+  TabPanel,
+  Table,
+  Tabs,
+} from 'malgeum-ui';
 
 <Button>저장하기</Button>
 <Button variant="secondary" href="/guide">안내 보기</Button>
 
 <Input label="이메일" description="로그인할 때 쓰는 주소예요." error={emailError} />
+
+<Slider
+  label="1차 평가일 수준"
+  min={30}
+  max={130}
+  value={level}
+  onChange={setLevel} // 숫자를 받음
+  formatValue={(v) => `${v}%`}
+  description="30%에서 130%까지 고를 수 있어요."
+/>
+
+<SegmentedControl
+  label="기간"
+  options={[
+    { value: 'week', label: '1주' },
+    { value: 'month', label: '1개월' },
+    { value: 'year', label: '1년', disabled: true },
+  ]}
+  value={period}
+  onChange={setPeriod}
+/>
 
 <Chip variant="danger">손실 위험</Chip>
 
@@ -176,14 +209,16 @@ import { Button, Callout, Chip, Input, Tab, TabList, TabPanel, Table, Tabs } fro
 <Callout variant="primary" title="알아 두면 좋아요">평가일이 휴일이면 다음 영업일에 평가해요.</Callout>
 ```
 
-| 부품    | 요점                                                                                                    |
-| ------- | ------------------------------------------------------------------------------------------------------- |
-| Button  | `<button type="button">`, `href`가 있으면 `<a>`. `primary`·`secondary`, 링크 비활성은 `aria-disabled`   |
-| Input   | 라벨 필수(`hideLabel`로 숨김 가능). 도움말·오류가 `aria-describedby`로, 오류면 `aria-invalid`           |
-| Tabs    | ←/→(돌아감)·Home/End, 방향키로 옮기면 바로 선택, 로빙 tabindex. 제어(`value`)·비제어(`defaultValue`)    |
-| Chip    | 누를 수 없는 이름표(`<span>`). `neutral`·`primary`·`positive`·`danger`                                  |
-| Table   | 캡션 필수(`hideCaption`), `th scope`, 숫자 열(`numeric`), 좁은 화면에서 키보드로도 가로 스크롤되는 상자 |
-| Callout | `neutral`·`primary`·`positive`·`danger`, 제목 선택. 나중에 나타나는 안내는 `live` → `role="status"`     |
+| 부품             | 요점                                                                                                                        |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Button           | `<button type="button">`, `href`가 있으면 `<a>`. `primary`·`secondary`, 링크 비활성은 `aria-disabled`                       |
+| Input            | 라벨 필수(`hideLabel`로 숨김 가능). 도움말·오류가 `aria-describedby`로, 오류면 `aria-invalid`                               |
+| Slider           | 실제 `<input type="range">`(키보드는 브라우저 기본). 라벨 필수, `formatValue` → 화면 값·`aria-valuetext`, `onChange`는 숫자 |
+| SegmentedControl | 하나만 고르는 버튼 묶음(`radiogroup`). 방향키로 옮기면 바로 선택, 로빙 tabindex, 비활성 보기는 건너뜀. 이름(`label`) 필수   |
+| Tabs             | ←/→(돌아감)·Home/End, 방향키로 옮기면 바로 선택, 로빙 tabindex. 제어(`value`)·비제어(`defaultValue`)                        |
+| Chip             | 누를 수 없는 이름표(`<span>`). `neutral`·`primary`·`positive`·`danger`                                                      |
+| Table            | 캡션 필수(`hideCaption`), `th scope`, 숫자 열(`numeric`), 좁은 화면에서 키보드로도 가로 스크롤되는 상자                     |
+| Callout          | `neutral`·`primary`·`positive`·`danger`, 제목 선택. 나중에 나타나는 안내는 `live` → `role="status"`                         |
 
 모든 상태(기본·hover·focus·비활성·오류)는 [문서 사이트](https://malgeum-ui.pages.dev)의 **부품** 페이지에서 볼 수 있습니다.
 
@@ -210,11 +245,11 @@ import { Button, Callout, Chip, Input, Tab, TabList, TabPanel, Table, Tabs } fro
 ## 접근성 원칙
 
 1. **실제 요소를 씁니다.** 버튼은 `<button>`, 링크는 `<a>`, 표는 `<table>`, 라벨은 `<label>`입니다. `div`에 역할을 덧붙여 흉내 내지 않습니다.
-2. **키보드만으로 전부 조작할 수 있습니다.** 탭은 [WAI-ARIA 탭 패턴](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)(←/→·Home/End, 로빙 tabindex)을 라이브러리 없이 구현했고, 가로로 넘치는 표도 키보드로 스크롤됩니다.
+2. **키보드만으로 전부 조작할 수 있습니다.** 탭은 [WAI-ARIA 탭 패턴](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)(←/→·Home/End, 로빙 tabindex)을, 하나만 고르는 버튼 묶음은 [라디오 그룹 패턴](https://www.w3.org/WAI/ARIA/apg/patterns/radio/)을 라이브러리 없이 구현했고, 슬라이더는 실제 `<input type="range">`라 브라우저의 키보드 동작을 그대로 씁니다. 가로로 넘치는 표도 키보드로 스크롤됩니다.
 3. **포커스가 보입니다.** 키보드로 옮겨 왔을 때(`:focus-visible`) 3:1 이상 대비의 외곽선이 나타납니다.
 4. **색 대비.** 글자는 배경과 4.5:1 이상, 입력창 경계와 포커스 표시는 3:1 이상(WCAG 1.4.3, 1.4.11). 토큰 테스트가 모든 조합을 계산해 확인합니다.
 5. **누르기 쉬운 크기.** 누를 수 있는 것은 44×44px 이상입니다.
-6. **이름과 설명이 연결됩니다.** 입력창의 라벨·도움말·오류, 표의 캡션, 탭과 패널이 ARIA 속성으로 이어져 스크린 리더가 함께 읽습니다. 오류는 색만이 아니라 글자로도 알립니다.
+6. **이름과 설명이 연결됩니다.** 입력창·슬라이더의 라벨과 도움말·오류, 버튼 묶음의 이름, 표의 캡션, 탭과 패널이 ARIA 속성으로 이어져 스크린 리더가 함께 읽습니다. 오류는 색만이 아니라 글자로도 알립니다.
 7. **검사합니다.** 모든 부품에 키보드 테스트와 axe 검사가 있고, 문서 사이트에서도 a11y 애드온으로 실제 브라우저의 대비를 확인합니다.
 
 문제를 찾으면 [이슈](https://github.com/hadee2021/malgeum-ui/issues)로 알려 주세요. 접근성 문제는 버그로 다룹니다.
